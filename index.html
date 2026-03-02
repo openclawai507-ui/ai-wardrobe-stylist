@@ -317,12 +317,32 @@
   <div id="apiKeyStatus" style="font-size:.85rem;margin-top:8px;color:var(--emerald-400);display:none">✓ API key saved</div>
 </div>
 
+<!-- Selfie Profile -->
+<div class="api-key-section" id="selfieSection">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+    <span style="font-size:20px">🧍</span>
+    <strong>Your Selfie (required for Virtual Try-On)</strong>
+  </div>
+  <p style="font-size:.9rem;color:var(--text-secondary);margin-bottom:12px">
+    Upload once. We save it locally in IndexedDB and reuse it for every try-on.
+  </p>
+  <div class="selfie-row">
+    <label class="btn btn-secondary btn-sm" for="selfieInput">Upload Selfie</label>
+    <input type="file" id="selfieInput" accept="image/*" style="display:none">
+    <button class="btn btn-ghost btn-sm" id="removeSelfieBtn">Remove</button>
+  </div>
+  <div id="selfiePreviewWrap" class="selfie-preview-wrap" style="display:none">
+    <img id="selfiePreview" class="selfie-preview" alt="Saved selfie">
+    <div id="selfieStatus" style="font-size:.85rem;color:var(--emerald-400)">✓ Selfie saved locally</div>
+  </div>
+</div>
+
 <!-- Tabs -->
 <div class="app-tabs" role="tablist">
   <button class="app-tab active" data-tab="wardrobe" role="tab">📦 Wardrobe</button>
   <button class="app-tab" data-tab="outfit" role="tab">✨ Outfit</button>
   <button class="app-tab" data-tab="history" role="tab">📋 History</button>
-</div>
+  </div>
 
 <!-- Wardrobe Tab -->
 <div class="tab-content active" id="tab-wardrobe">
@@ -388,6 +408,8 @@
     <h3>No Outfits Yet</h3>
     <p>Get your first outfit recommendation and it'll appear here!</p>
   </div>
+</div>
+
 </div>
 
 </div><!-- /container -->

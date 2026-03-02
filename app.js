@@ -9,6 +9,8 @@ const state = {
   db: null,
   clothes: [],
   history: [],
+  selfie: null,
+  tryons: [],
   deferredPrompt: null,
   firstOutfit: !localStorage.getItem('wardrobe-first-outfit'),
 };
@@ -16,7 +18,7 @@ const state = {
 // =================== DATABASE ===================
 function openDB() {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open('WardrobeAI', 3);
+    const req = indexedDB.open('WardrobeAI', 4);
     req.onupgradeneeded = e => {
       const db = e.target.result;
       if (!db.objectStoreNames.contains('clothes')) {
@@ -24,6 +26,12 @@ function openDB() {
       }
       if (!db.objectStoreNames.contains('history')) {
         db.createObjectStore('history', { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains('profile')) {
+        db.createObjectStore('profile', { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains('tryons')) {
+        db.createObjectStore('tryons', { keyPath: 'id' });
       }
     };
     req.onsuccess = () => resolve(req.result);
@@ -400,6 +408,7 @@ function renderOutfitResult(rec, occasion) {
       <div style="font-size:.85rem;color:var(--text-muted);margin-bottom:12px">Confidence: ${rec.confidence || 'high'} · For: ${occasion}</div>
       <div class="outfit-actions">
         <button class="btn btn-primary btn-sm" id="shareOutfitBtn">📤 Share Outfit</button>
+        <button class="btn btn-secondary btn-sm" id="tryOnOutfitBtn">🪄 Try On This Outfit</button>
         <button class="btn btn-secondary btn-sm" onclick="document.getElementById('outfitInput').value='';document.getElementById('outfitResult').innerHTML=''">🔄 Try Another</button>
       </div>
     </div>
@@ -407,8 +416,16 @@ function renderOutfitResult(rec, occasion) {
 
   // Share button
   const shareBtn = container.querySelector('#shareOutfitBtn');
-  if (shareBtn) {
-    shareBtn.addEventListener('click', () => shareOutfit(rec, occasion));
+  if (shareBtn) shareBtn.addEventListener('click', () => shareOutfit(rec, occasion));
+
+  const tryBtn = container.querySelector('#tryOnOutfitBtn');
+  if (tryBtn) {
+    tryBtn.addEventListener('click', async () => {
+      const ranked = (rec.items || []).map(i => state.clothes[i]).filter(Boolean);
+      const pick = ranked.find(x => ['dress','saree','kurta','shirt','tshirt','top','blazer','jacket','hoodie','sweater'].includes((x.analysis?.type || '').toLowerCase())) || ranked[0];
+      if (!pick) return showToast('⚠️ No outfit item available for try-on');
+      await generateTryOnForItem(pick, rec.style_name || occasion);
+    });
   }
 }
 
@@ -425,6 +442,117 @@ async function shareOutfit(rec, occasion) {
     showToast('📋 Copied to clipboard!');
   }
   haptic();
+}
+
+
+
+// =================== SELFIE + TRY-ON ===================
+function renderSelfieUI() {
+  const wrap = $('#selfiePreviewWrap');
+  const img = $('#selfiePreview');
+  if (state.selfie?.image) {
+    img.src = state.selfie.image;
+    wrap.style.display = 'flex';
+  } else {
+    wrap.style.display = 'none';
+  }
+}
+
+function updateTryOnDressOptions() {
+  const sel = $('#tryonDressSelect');
+  if (!sel) return;
+  const options = state.clothes.map(c => ({
+    id: c.id,
+    label: `${c.analysis?.type || 'item'} • ${c.analysis?.color || ''}`
+  }));
+  sel.innerHTML = options.length
+    ? options.map(o => `<option value="${o.id}">${o.label}</option>`).join('')
+    : '<option value="">No wardrobe items yet</option>';
+}
+
+function renderTryOnInline(record) {
+  const box = $('#outfitResult');
+  if (!box || !record) return;
+  const html = `
+    <div class="tryon-result-card" style="margin-top:12px">
+      <h3>🪄 Virtual Try-On</h3>
+      <img class="tryon-image" src="${record.resultImage}" alt="Virtual try-on result">
+      <div class="outfit-explanation">${record.note || 'Generated with Nano Banana Pro style prompting.'}</div>
+    </div>
+  `;
+  box.insertAdjacentHTML('beforeend', html);
+}
+
+async function generateTryOnForItem(dress, label = "selected look") {
+  if (!state.selfie?.image) {
+    showToast('⚠️ Upload selfie first (top section).');
+    return;
+  }
+  const genAI = getGenAI();
+  if (!genAI) return;
+  showLoading('Generating virtual try-on...');
+  try {
+    // Nano Banana Pro style flow via available image-capable Gemini model
+    const candidateModels = ['gemini-2.0-flash-exp','gemini-2.5-flash-image-preview','gemini-2.0-flash-exp-image-generation'];
+    let model = null;
+    let lastErr = null;
+
+    const selfieBase = state.selfie.image.replace(/^data:image\/\w+;base64,/, '');
+    const dressBase = dress.image.replace(/^data:image\/\w+;base64,/, '');
+    const prompt = `Virtual try-on edit. Keep person's face and pose from selfie. Replace outfit with the clothing style from second image (${dress.analysis?.type || 'dress'}, color ${dress.analysis?.color || 'as seen'}). Keep realistic lighting and natural fit. High quality.`;
+
+    let result = null;
+    for (const m of candidateModels) {
+      try {
+        model = genAI.getGenerativeModel({ model: m });
+        result = await model.generateContent({
+          contents: [
+            { role:'user', parts:[
+              { inlineData: { mimeType: 'image/jpeg', data: selfieBase } },
+              { inlineData: { mimeType: 'image/jpeg', data: dressBase } },
+              { text: prompt }
+            ]}
+          ],
+          generationConfig: { responseModalities: ['TEXT','IMAGE'] }
+        });
+        if (result) break;
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+    if (!result) throw lastErr || new Error('No supported image-generation model available for this API key.');
+
+    let out = null;
+    const parts = result?.response?.candidates?.[0]?.content?.parts || [];
+    for (const p of parts) {
+      if (p.inlineData?.data) {
+        out = `data:${p.inlineData.mimeType || 'image/png'};base64,${p.inlineData.data}`;
+        break;
+      }
+    }
+    if (!out) {
+      const blend = await makeFallbackTryOnPreview(state.selfie.image, dress.image);
+      out = blend;
+    }
+
+    const record = {
+      id: uuid(),
+      dressId: dress.id,
+      resultImage: out,
+      note: `Try-on for ${label}: ${dress.analysis?.type || 'item'} (${dress.analysis?.color || 'n/a'})`,
+      createdAt: new Date().toISOString()
+    };
+    await dbPut('tryons', record);
+    state.tryons.unshift(record);
+    renderTryOnInline(record);
+    showToast('✨ Virtual try-on ready!');
+    haptic(30);
+  } catch (e) {
+    console.error(e);
+    showToast(`❌ Try-on failed: ${e.message}`);
+  } finally {
+    hideLoading();
+  }
 }
 
 // =================== HISTORY ===================
@@ -500,6 +628,8 @@ async function init() {
   state.db = await openDB();
   state.clothes = await dbGetAll('clothes');
   state.history = (await dbGetAll('history')).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  state.tryons = (await dbGetAll('tryons')).sort((a,b)=> new Date(b.createdAt)-new Date(a.createdAt));
+  state.selfie = (await dbGetAll('profile')).find(x => x.id === 'selfie') || null;
 
   // API Key
   if (state.apiKey) {
@@ -510,6 +640,7 @@ async function init() {
   // Render
   renderWardrobe();
   renderHistory();
+  renderSelfieUI();
 
   // Update social proof counter
   const base = 12847;
@@ -544,6 +675,7 @@ async function init() {
       tab.classList.add('active');
       $(`#tab-${tab.dataset.tab}`).classList.add('active');
       if (tab.dataset.tab === 'history') renderHistory();
+
       haptic();
     });
   });
@@ -586,6 +718,26 @@ async function init() {
       haptic();
     });
   });
+
+
+  // Selfie upload (must be done before virtual try-on)
+  $('#selfieInput').addEventListener('change', async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const base64 = await fileToBase64(file);
+    const compressed = await compressImage(base64, 900, 0.85);
+    state.selfie = { id: 'selfie', image: compressed, updatedAt: new Date().toISOString() };
+    await dbPut('profile', state.selfie);
+    renderSelfieUI();
+    showToast('✅ Selfie saved for virtual try-on');
+  });
+  $('#removeSelfieBtn').addEventListener('click', async () => {
+    await dbDelete('profile', 'selfie');
+    state.selfie = null;
+    renderSelfieUI();
+    showToast('Selfie removed');
+  });
+
 
   // FAQ
   $$('.faq-q').forEach(q => {

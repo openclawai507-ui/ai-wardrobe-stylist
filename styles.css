@@ -522,3 +522,11 @@ input,textarea,select{font-family:var(--font);font-size:16px}
   .wardrobe-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .hero h1{font-size:2.2rem}
 }
+/* Selfie + Try-on */
+.selfie-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.selfie-preview-wrap{margin-top:12px;display:flex;gap:12px;align-items:center}
+.selfie-preview{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--purple-500)}
+.tryon-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tryon-controls select{flex:1;min-width:220px}
+.tryon-result-card{padding:18px;border-radius:var(--radius);background:var(--bg-card);border:1px solid var(--border)}
+.tryon-image{width:100%;max-width:420px;border-radius:14px;border:1px solid var(--border);margin:12px auto;display:block}
