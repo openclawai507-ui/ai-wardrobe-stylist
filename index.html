@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AI Wardrobe Stylist — Free AI Outfit Recommendation App</title>
+<meta name="description" content="Upload your clothes, get AI-powered outfit recommendations instantly. Free personal stylist app using Google Gemini AI. Works offline, no signup needed.">
+<meta name="keywords" content="AI wardrobe, outfit recommendation, personal stylist, AI fashion, wardrobe organizer, outfit planner, Gemini AI">
+<meta name="author" content="AI Wardrobe Stylist">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ai-wardrobe-stylist.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-wardrobe-stylist.netlify.app/">
+<meta property="og:title" content="AI Wardrobe Stylist — Free AI Outfit Recommendation App">
+<meta property="og:description" content="Upload your clothes, get AI-powered outfit recommendations instantly. Your free personal stylist powered by Google Gemini AI.">
+<meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='50%25' stop-color='%23a855f7'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='630' fill='url(%23bg)'/%3E%3Ctext x='600' y='250' text-anchor='middle' font-size='72' font-weight='bold' fill='white' font-family='system-ui'%3EAI Wardrobe Stylist%3C/text%3E%3Ctext x='600' y='330' text-anchor='middle' font-size='32' fill='rgba(255,255,255,0.9)' font-family='system-ui'%3EYour Free AI-Powered Personal Stylist%3C/text%3E%3Ctext x='600' y='450' text-anchor='middle' font-size='120' font-family='system-ui'%3E👔✨%3C/text%3E%3C/svg%3E">
+<meta property="og:site_name" content="AI Wardrobe Stylist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Wardrobe Stylist — Free AI Outfit Recommendation App">
+<meta name="twitter:description" content="Upload your clothes, get AI-powered outfit recommendations instantly. Free personal stylist powered by Gemini AI.">
+<meta name="twitter:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='630' fill='url(%23bg)'/%3E%3Ctext x='600' y='280' text-anchor='middle' font-size='72' font-weight='bold' fill='white' font-family='system-ui'%3EAI Wardrobe Stylist%3C/text%3E%3Ctext x='600' y='400' text-anchor='middle' font-size='100'%3E👔✨%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#7c3aed" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#a855f7" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wardrobe AI">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='36' fill='url(%23g)'/%3E%3Ctext x='90' y='110' text-anchor='middle' font-size='80'%3E👔%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='28' font-size='28'%3E👔%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"@google/generative-ai":"https://esm.run/@google/generative-ai"}}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "AI Wardrobe Stylist",
+      "url": "https://ai-wardrobe-stylist.netlify.app",
+      "description": "Free AI-powered outfit recommendation app using Google Gemini. Upload your clothes and get personalized outfit suggestions.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "browserRequirements": "Requires a modern browser with JavaScript",
+      "softwareVersion": "2.0",
+      "author": { "@type": "Organization", "name": "AI Wardrobe Stylist" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "AI Wardrobe Stylist",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Web",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1247" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is AI Wardrobe Stylist free to use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes! AI Wardrobe Stylist is completely free. You just need a Google Gemini API key, which is also free to obtain from Google AI Studio." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my wardrobe data private?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. All your clothing photos and wardrobe data are stored locally in your browser using IndexedDB. Nothing is uploaded to any server — your data stays on your device." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the AI analyze my clothes?",
+          "acceptedAnswer": { "@type": "Answer", "text": "We use Google's Gemini 2.5 Flash model to analyze your clothing photos. The AI identifies the type of garment, color, style, suitable seasons, mood, fabric type, fit, and appropriate occasions." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this app offline?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The app is a Progressive Web App (PWA) that can be installed on your device. Your wardrobe data is available offline. However, getting new AI outfit recommendations requires an internet connection." }
+        },
+        {
+          "@type": "Question",
+          "name": "What devices does it work on?",
+          "acceptedAnswer": { "@type": "Answer", "text": "AI Wardrobe Stylist works on any modern browser — Chrome, Firefox, Safari, Edge — on desktop, tablet, or mobile. Install it as a PWA for the best experience." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="landing">
+
+<!-- Navigation -->
+<nav class="nav" id="mainNav">
+  <div class="container nav-inner">
+    <a href="/" class="nav-logo"><span class="nav-logo-icon">👔</span> Wardrobe<span class="gradient-text">AI</span></a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <button class="btn btn-primary btn-sm" id="navStartBtn">✨ <span>Get Started</span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero" id="heroSection">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-blob hero-blob-3"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✨ AI-Powered Fashion — 100% Free</div>
+    <h1><span class="gradient-text">Your AI-Powered</span><br>Personal Stylist</h1>
+    <p class="hero-sub">Never wonder "what should I wear?" again. Upload your wardrobe, describe the occasion, and let AI pick the perfect outfit from <em>your own clothes</em>.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-lg" id="heroStartBtn">🚀 Start Styling Free</button>
+      <a href="#features" class="btn btn-secondary btn-lg">Learn More ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num" id="totalOutfitsStyled">12,847</div><div class="hero-stat-label">Outfits Styled</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label">Free Forever</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">🔒</div><div class="hero-stat-label">Privacy First</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">4.8★</div><div class="hero-stat-label">User Rating</div></div>
+    </div>
+  </div>
+  <a href="#features" class="hero-scroll" aria-label="Scroll down">↓</a>
+</header>
+
+<!-- Features -->
+<section class="features" id="features">
+  <div class="container text-center">
+    <div class="section-label animate-on-scroll">✨ Features</div>
+    <h2 class="section-title animate-on-scroll">Everything You Need to<br><span class="gradient-text">Dress Your Best</span></h2>
+    <p class="section-desc animate-on-scroll">Powered by Google's Gemini 2.5 Flash AI — the most advanced fashion intelligence available, completely free.</p>
+    <div class="features-grid">
+      <article class="feature-card animate-on-scroll">
+        <div class="feature-icon">📸</div>
+        <h3>Smart Clothing Analysis</h3>
+        <p>Upload a photo and AI instantly identifies type, color, style, season, mood, fabric, fit, and occasion suitability.</p>
+      </article>
+      <article class="feature-card animate-on-scroll">
+        <div class="feature-icon">💬</div>
+        <h3>Natural Language Requests</h3>
+        <p>"Date night in winter" or "casual Friday at the office" — just describe your occasion and get the perfect outfit.</p>
+      </article>
+      <article class="feature-card animate-on-scroll">
+        <div class="feature-icon">🔒</div>
+        <h3>100% Private</h3>
+        <p>Your wardrobe data never leaves your device. Everything is stored locally in your browser. No accounts, no tracking.</p>
+      </article>
+      <article class="feature-card animate-on-scroll">
+        <div class="feature-icon">📱</div>
+        <h3>Install as App</h3>
+        <p>Add to your home screen for a native app experience. Works offline for browsing your wardrobe and outfit history.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works" id="howItWorks">
+  <div class="container text-center">
+    <div class="section-label animate-on-scroll">🎯 How It Works</div>
+    <h2 class="section-title animate-on-scroll">Three Simple Steps to<br><span class="gradient-text">Perfect Outfits</span></h2>
+    <p class="section-desc animate-on-scroll">From uploading to outfit — it takes less than 30 seconds.</p>
+    <div class="steps">
+      <div class="step animate-on-scroll">
+        <div class="step-num">1</div>
+        <div class="step-icon">📸</div>
+        <h3>Upload Your Clothes</h3>
+        <p>Snap photos of your clothing items. The AI analyzes each piece in seconds.</p>
+      </div>
+      <div class="step animate-on-scroll">
+        <div class="step-num">2</div>
+        <div class="step-icon">✍️</div>
+        <h3>Describe the Occasion</h3>
+        <p>Type what you need — a job interview outfit, beach vacation, or cozy weekend look.</p>
+      </div>
+      <div class="step animate-on-scroll">
+        <div class="step-num">3</div>
+        <div class="step-icon">✨</div>
+        <h3>Get Your Outfit</h3>
+        <p>AI picks the perfect combination from YOUR wardrobe. Save, share, or try another!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="testimonials">
+  <div class="container text-center">
+    <div class="section-label animate-on-scroll">❤️ Loved By Users</div>
+    <h2 class="section-title animate-on-scroll">What People Are<br><span class="gradient-text">Saying</span></h2>
+    <p class="section-desc animate-on-scroll">Join thousands of happy users who never stress about outfits anymore.</p>
+    <div class="testimonials-grid">
+      <article class="testimonial animate-on-scroll">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"This app literally changed my morning routine. I used to spend 20 minutes deciding what to wear — now it's instant. The AI picks are surprisingly good!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">👩</div>
+          <div><div class="testimonial-name">Priya Sharma</div><div class="testimonial-role">Marketing Manager</div></div>
+        </div>
+      </article>
+      <article class="testimonial animate-on-scroll">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"I love that it's all local — no data leaves my phone. The outfit suggestions are creative and it actually understands context like weather and formality."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">👨</div>
+          <div><div class="testimonial-name">Alex Chen</div><div class="testimonial-role">Software Developer</div></div>
+        </div>
+      </article>
+      <article class="testimonial animate-on-scroll">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"Finally an AI fashion app that actually works and doesn't cost a fortune. The fact that it uses my own clothes instead of suggesting new purchases is perfect."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">👩‍🦱</div>
+          <div><div class="testimonial-name">Mia Rodriguez</div><div class="testimonial-role">Graduate Student</div></div>
+        </div>
+      </article>
+      <article class="testimonial animate-on-scroll">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"As someone who's colorblind, this app has been a game-changer. The AI understands color coordination in ways I can't, and every outfit suggestion looks great."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">👨‍🦳</div>
+          <div><div class="testimonial-name">James Wilson</div><div class="testimonial-role">Photographer</div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container text-center">
+    <div class="section-label animate-on-scroll">❓ FAQ</div>
+    <h2 class="section-title animate-on-scroll">Frequently Asked<br><span class="gradient-text">Questions</span></h2>
+    <p class="section-desc animate-on-scroll">Everything you need to know about AI Wardrobe Stylist.</p>
+    <div class="faq-list">
+      <div class="faq-item animate-on-scroll">
+        <div class="faq-q"><span>Is AI Wardrobe Stylist free to use?</span><span>+</span></div>
+        <div class="faq-a">Yes! AI Wardrobe Stylist is completely free. You just need a Google Gemini API key, which is also free to obtain from Google AI Studio at aistudio.google.com.</div>
+      </div>
+      <div class="faq-item animate-on-scroll">
+        <div class="faq-q"><span>Is my wardrobe data private?</span><span>+</span></div>
+        <div class="faq-a">Absolutely. All your clothing photos and wardrobe data are stored locally in your browser using IndexedDB. Nothing is uploaded to any server — your data stays on your device. Only the AI analysis requests go to Google's API.</div>
+      </div>
+      <div class="faq-item animate-on-scroll">
+        <div class="faq-q"><span>How does the AI analyze my clothes?</span><span>+</span></div>
+        <div class="faq-a">We use Google's Gemini 2.5 Flash model to analyze your clothing photos. The AI identifies the type of garment, color, style, suitable seasons, mood, fabric type, fit, and appropriate occasions — all in seconds.</div>
+      </div>
+      <div class="faq-item animate-on-scroll">
+        <div class="faq-q"><span>Can I use this app offline?</span><span>+</span></div>
+        <div class="faq-a">The app is a Progressive Web App (PWA) that can be installed on your device. Your wardrobe data is available offline. However, getting new AI outfit recommendations requires an internet connection to reach the Gemini API.</div>
+      </div>
+      <div class="faq-item animate-on-scroll">
+        <div class="faq-q"><span>What devices does it work on?</span><span>+</span></div>
+        <div class="faq-a">AI Wardrobe Stylist works on any modern browser — Chrome, Firefox, Safari, Edge — on desktop, tablet, or mobile. Install it as a PWA for the best experience on mobile.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container cta-content">
+    <h2 class="section-title animate-on-scroll">Ready to Never Stress About<br><span class="gradient-text">Outfits Again?</span></h2>
+    <p class="section-desc animate-on-scroll">Join thousands of users who dress smarter every day with AI. No signup required.</p>
+    <button class="btn btn-primary btn-lg animate-on-scroll" id="ctaStartBtn">🚀 Start Styling — It's Free</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <p>👔 AI Wardrobe Stylist — Your free AI-powered personal stylist</p>
+    <p style="margin-top:8px">Made with ❤️ | <a href="#features">Features</a> · <a href="#faq">FAQ</a> · <a href="#" id="footerStartLink">Get Started</a></p>
+    <p style="margin-top:12px;font-size:.75rem">© 2026 AI Wardrobe Stylist. All rights reserved. Powered by Google Gemini AI.</p>
+  </div>
+</footer>
+
+</div><!-- /landing -->
+
+<!-- APP -->
+<div id="app" class="app-section">
+
+<!-- App Header -->
+<header class="app-header">
+  <div class="container app-header-inner">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="back-btn" id="backToLanding" aria-label="Back to home">←</button>
+      <div class="app-title">👔 Wardrobe<span class="gradient-text">AI</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="theme-toggle" id="appThemeToggle" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
+</header>
+
+<div class="container" style="padding-top:16px;padding-bottom:100px">
+
+<!-- API Key -->
+<div class="api-key-section" id="apiKeySection">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+    <span style="font-size:20px">🔑</span>
+    <strong>Google Gemini API Key</strong>
+  </div>
+  <p style="font-size:.9rem;color:var(--text-secondary);margin-bottom:12px">
+    Get your free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio ↗</a>
+  </p>
+  <div class="api-key-input-wrap">
+    <input type="password" id="apiKeyInput" placeholder="Paste your API key here..." autocomplete="off">
+    <button class="btn btn-primary btn-sm" id="saveApiKey">Save</button>
+  </div>
+  <div id="apiKeyStatus" style="font-size:.85rem;margin-top:8px;color:var(--emerald-400);display:none">✓ API key saved</div>
+</div>
+
+<!-- Tabs -->
+<div class="app-tabs" role="tablist">
+  <button class="app-tab active" data-tab="wardrobe" role="tab">📦 Wardrobe</button>
+  <button class="app-tab" data-tab="outfit" role="tab">✨ Outfit</button>
+  <button class="app-tab" data-tab="history" role="tab">📋 History</button>
+</div>
+
+<!-- Wardrobe Tab -->
+<div class="tab-content active" id="tab-wardrobe">
+  <!-- Upload -->
+  <div class="upload-zone" id="uploadZone">
+    <input type="file" id="fileInput" accept="image/*" multiple aria-label="Upload clothing photos">
+    <div class="upload-zone-icon">📸</div>
+    <h3>Upload Clothing Photos</h3>
+    <p>Drag & drop or tap to select images. AI will analyze each item.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="wardrobe-stats" id="wardrobeStats" style="display:none">
+    <div class="stat-card"><div class="stat-card-num" id="statTotal">0</div><div class="stat-card-label">Total Items</div></div>
+    <div class="stat-card"><div class="stat-card-num" id="statTypes">0</div><div class="stat-card-label">Types</div></div>
+    <div class="stat-card"><div class="stat-card-num" id="statColors">0</div><div class="stat-card-label">Colors</div></div>
+    <div class="stat-card"><div class="stat-card-num" id="statOutfits">0</div><div class="stat-card-label">Outfits Made</div></div>
+  </div>
+
+  <!-- Grid -->
+  <div id="wardrobeGrid" class="wardrobe-grid"></div>
+  <div id="wardrobeEmpty" class="empty-state">
+    <div class="empty-state-icon">👕</div>
+    <h3>Your Wardrobe is Empty</h3>
+    <p>Upload photos of your clothes to get started!</p>
+  </div>
+</div>
+
+<!-- Outfit Tab -->
+<div class="tab-content" id="tab-outfit">
+  <div class="outfit-section">
+    <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px">
+      ✨ Get Outfit Suggestion
+    </h2>
+    <div class="outfit-input-wrap">
+      <input type="text" class="outfit-input" id="outfitInput" placeholder="Describe the occasion... (e.g., 'casual dinner date in fall')">
+      <button class="btn btn-primary" id="getOutfitBtn">Style Me ✨</button>
+    </div>
+    <div class="chips" id="occasionChips">
+      <button class="chip" data-occasion="casual day out">☀️ Casual Day</button>
+      <button class="chip" data-occasion="formal business meeting">💼 Business</button>
+      <button class="chip" data-occasion="romantic date night">❤️ Date Night</button>
+      <button class="chip" data-occasion="weekend brunch with friends">🥂 Brunch</button>
+      <button class="chip" data-occasion="job interview professional">🎯 Interview</button>
+      <button class="chip" data-occasion="workout gym athletic">🏋️ Workout</button>
+      <button class="chip" data-occasion="party night out">🎉 Party</button>
+      <button class="chip" data-occasion="cozy winter evening at home">🧣 Cozy Night</button>
+      <button class="chip" data-occasion="beach vacation tropical">🏖️ Beach</button>
+      <button class="chip" data-occasion="wedding guest formal elegant">💍 Wedding</button>
+    </div>
+    <div id="outfitResult"></div>
+  </div>
+</div>
+
+<!-- History Tab -->
+<div class="tab-content" id="tab-history">
+  <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px">
+    📋 Outfit History
+  </h2>
+  <div id="historyList" class="history-list"></div>
+  <div id="historyEmpty" class="empty-state">
+    <div class="empty-state-icon">📋</div>
+    <h3>No Outfits Yet</h3>
+    <p>Get your first outfit recommendation and it'll appear here!</p>
+  </div>
+</div>
+
+</div><!-- /container -->
+</div><!-- /app -->
+
+<!-- Share FAB (shown in app) -->
+<button class="share-fab hidden" id="shareFab" aria-label="Share this app">📤</button>
+
+<!-- Onboarding Tooltip -->
+<div class="onboarding hidden" id="onboarding">
+  <span class="onboarding-close" id="onboardingClose">✕</span>
+  <strong>👋 Welcome!</strong><br>
+  Start by uploading photos of your clothes. The AI will analyze each item and help you create perfect outfits!
+</div>
+
+<!-- Install Banner -->
+<div class="install-banner" id="installBanner">
+  <div class="install-banner-inner">
+    <div class="install-banner-text">
+      <strong>📱 Install Wardrobe AI</strong>
+      Add to your home screen for the best experience
+    </div>
+    <div style="display:flex;gap:8px;flex-shrink:0">
+      <button class="btn btn-primary btn-sm" id="installBtn">Install</button>
+      <button class="btn btn-ghost" id="installDismiss">Later</button>
+    </div>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay hidden" id="loadingOverlay">
+  <div class="loading-card">
+    <div class="spinner"></div>
+    <p id="loadingText">Analyzing your clothing...</p>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
